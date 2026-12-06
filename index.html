@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a2a">
+<title>天目湖 · AI 文旅融合应用实施方案</title>
+<style>
+:root{--ink:#142b2a;--muted:#617371;--teal:#1f7168;--mint:#d9eee5;--sand:#f4efe4;--paper:#fbfaf6;--gold:#d7a95b;--line:#dce5dd;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{position:fixed;inset:0 0 auto;z-index:10;background:#fbfaf6eF;backdrop-filter:blur(16px);border-bottom:1px solid #dce5ddaa}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.04em}.brand span{color:var(--teal)}nav{display:flex;gap:24px;font-size:13px;color:#50635f}nav a:hover{color:var(--teal)}
+.hero{min-height:690px;padding:150px 0 90px;background:radial-gradient(ellipse at 80% 35%,#a9d2bd88,transparent 38%),linear-gradient(120deg,#102a2a 0%,#174b46 55%,#397c6c 100%);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:540px;height:540px;border:1px solid #ffffff30;border-radius:50%;right:-80px;top:80px;box-shadow:0 0 0 55px #ffffff0b,0 0 0 110px #ffffff08}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c5dfd3}.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.12;letter-spacing:-.04em;margin:22px 0;max-width:760px}.hero h1 em{font-style:normal;color:#e5c487}.hero p{font-size:17px;color:#d5e4dc;max-width:650px}.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.pill{border:1px solid #ffffff45;border-radius:99px;padding:8px 14px;font-size:12px;color:#e8f1ec}.hero-mark{position:absolute;right:10%;bottom:12%;width:260px;height:170px;opacity:.65}
+section{padding:94px 0}.section-kicker{font-size:11px;letter-spacing:.2em;color:var(--teal);font-weight:800}.section-title{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:12px 0 16px;letter-spacing:-.03em}.lead{max-width:760px;color:var(--muted);font-size:16px}.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}.stat-panel{background:var(--sand);padding:30px;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.stat strong{display:block;font-size:30px;color:var(--teal)}.stat span{font-size:12px;color:var(--muted)}
+.dark{background:#142f2d;color:#f7f7f0}.dark .section-kicker{color:#a6d1bd}.dark .lead{color:#bdcbc4}.dark .section-title{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #173d2c12}.card .num{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:.12em}.card h3{font-size:20px;margin:10px 0}.card p{font-size:14px;color:var(--muted);margin:0}.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.tag{font-size:11px;background:#edf5ef;color:#35675a;padding:5px 9px;border-radius:30px}
+.feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:46px;align-items:start;margin-top:48px}.feature-label{color:#a6d1bd;font-size:12px;letter-spacing:.15em}.feature h3{font-size:30px;line-height:1.25;margin:12px 0}.feature p{color:#bdcbc4}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mini{border:1px solid #ffffff20;background:#ffffff09;border-radius:15px;padding:19px}.mini b{display:block;margin-bottom:7px;color:#f3d49c}.mini span{font-size:13px;color:#c5d2cb}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}.step{padding:22px 18px;background:#eaf2eb;border-radius:16px;position:relative}.step small{color:var(--teal);font-weight:800}.step b{display:block;margin:8px 0}.step p{font-size:13px;color:var(--muted);margin:0}
+.arch{background:#102a2a;border-radius:22px;padding:30px;color:#fff;margin-top:34px}.arch-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.arch-box{border:1px solid #8bb8a355;background:#ffffff0b;border-radius:12px;padding:14px 18px;text-align:center;min-width:145px}.arch-box b{display:block;font-size:13px}.arch-box span{font-size:11px;color:#b8d0c5}.arrow{text-align:center;color:#d7b66f;padding:13px;font-size:20px}
+.timeline{margin-top:38px;border-left:2px solid #b5d4c3;padding-left:28px}.milestone{position:relative;padding:0 0 30px}.milestone:before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid var(--paper)}.milestone h3{margin:0 0 6px;font-size:18px}.milestone p{margin:0;color:var(--muted);font-size:14px}
+.value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}.value{padding:25px;border-radius:18px;background:var(--sand)}.value h3{margin:0 0 8px}.value p{margin:0;color:var(--muted);font-size:14px}
+.priority{display:inline-block;background:#e8d6ad;color:#624a20;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
+footer{background:#102a2a;color:#c3d2ca;padding:42px 0;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.btn{display:inline-block;margin-top:25px;padding:12px 20px;border-radius:99px;background:#e5c487;color:#173b35;font-weight:800;font-size:13px}
+@media(max-width:800px){nav{gap:12px;font-size:11px}.intro-grid,.feature{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.feature-list,.value-grid{grid-template-columns:1fr}.hero-mark{opacity:.2;right:-50px}.wrap{padding:0 20px}section{padding:70px 0}}
+@media(max-width:480px){nav a:nth-child(n+4){display:none}.process{grid-template-columns:1fr}.hero{min-height:620px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">天目湖 <span>AI TOURISM</span></div><nav><a href="#overview">总体思路</a><a href="#scenarios">应用场景</a><a href="#architecture">技术架构</a><a href="#roadmap">实施路线</a><a href="#value">预期价值</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">AI × CULTURE × TOURISM · IMPLEMENTATION PROPOSAL</div>
+<h1>让天目湖的美，<br><em>被看见、被体验、被记住。</em></h1>
+<p>以 AI 图像、视频生成与智能体为核心，构建覆盖文旅内容生产、游客影像体验和智能旅游服务的数字化应用体系，形成可落地、可运营、可持续迭代的智慧文旅新体验。</p>
+<div class="hero-meta"><span class="pill">AI 视频与图像生成</span><span class="pill">多智能体协作</span><span class="pill">游客体验创新</span><span class="pill">分阶段落地</span></div>
+<a class="btn" href="#overview">查看实施方案 ↓</a>
+<svg class="hero-mark" viewBox="0 0 260 170" fill="none"><path d="M5 145 Q55 40 112 116 T255 75" stroke="#d9eee5" stroke-width="2"/><path d="M5 160 Q65 75 120 135 T255 98" stroke="#d9eee5" stroke-width="1.5"/><circle cx="185" cy="42" r="25" stroke="#e5c487" stroke-width="1.5"/><path d="M185 10V74M153 42H217" stroke="#e5c487" opacity=".7"/></svg>
+</div></section>
+<section id="overview"><div class="wrap intro-grid"><div><div class="section-kicker">01 / STRATEGY</div><h2 class="section-title">从单点 AI 工具，<br>走向文旅体验闭环</h2><p class="lead">方案不以“展示 AI 技术”为目标，而是围绕景区真实业务：持续生产高质量内容、让游客留下个性化影像、降低游客获取服务信息的门槛。优先选择轻资产、可快速验证的场景，再逐步接入景区现有系统与数据。</p></div><div class="stat-panel"><div class="stat"><strong>3 大</strong><span>核心应用模块</span></div><div class="stat"><strong>8 项</strong><span>重点应用场景</span></div><div class="stat"><strong>90 天</strong><span>首期 MVP 建议周期</span></div><div class="stat"><strong>持续迭代</strong><span>模型与内容运营机制</span></div></div></div></section>
+<section class="dark" id="scenarios"><div class="wrap"><div class="section-kicker">02 / APPLICATION SCENARIOS</div><h2 class="section-title">三大应用中心，八个落地点</h2><p class="lead">先解决“内容怎么生产、游客怎么玩、信息怎么获取”三个高频问题。每个场景均可独立启动，避免一次性建设过重平台。</p>
+<div class="feature"><div><div class="feature-label">A · CONTENT STUDIO</div><h3>AI 文旅内容生产中心</h3><p>面向宣传、营销与新媒体运营团队，将景区素材、主题创意和传播目标转化为可发布的图文与视频内容。</p><span class="priority">首期优先</span></div><div class="feature-list">
+<div class="mini"><b>01 宣传视频自动生产 Agent</b><span>输入主题、活动与目标平台，自动生成脚本、分镜、素材建议、配音字幕与剪辑初稿。</span></div>
+<div class="mini"><b>02 四季景区素材生成</b><span>围绕春夏秋冬、节庆与天气主题，生成补充性视觉素材及多尺寸传播版本。</span></div>
+<div class="mini"><b>03 天目湖 IP 动态故事</b><span>将景区吉祥物或地域文化 IP 转化为短视频角色，形成系列化故事内容。</span></div>
+</div></div>
+<div class="feature"><div><div class="feature-label">B · VISITOR EXPERIENCE</div><h3>AI 游客影像体验中心</h3><p>把游客的游览过程转化为可分享、可带走的个性化数字纪念品，增强体验记忆点与社交传播。</p><span class="priority">适合试点</span></div><div class="feature-list">
+<div class="mini"><b>04 无人机旅拍视频 Agent</b><span>结合合规拍摄点位与游客授权素材，自动筛选镜头、剪辑旅行短片并生成音乐字幕版本。</span></div>
+<div class="mini"><b>05 AI IP 合影与文创生成</b><span>游客上传照片后，与景区 IP 或主题场景融合，生成纪念海报、明信片与数字图片。</span></div>
+<div class="mini"><b>06 个性化旅游海报与路线图</b><span>根据游客行程与偏好，生成专属游览海报、打卡清单和可分享路线图。</span></div>
+</div></div>
+<div class="feature"><div><div class="feature-label">C · AI TOUR GUIDE</div><h3>天目湖 AI 旅游管家</h3><p>基于景区可信知识库与实时服务数据，提供自然语言问答、游览规划与情境化导览。</p><span class="priority">首期优先</span></div><div class="feature-list">
+<div class="mini"><b>07 AI 旅游管家 Agent</b><span>回答门票、交通、开放时间、餐饮、住宿、活动等问题，并按用户条件规划行程。</span></div>
+<div class="mini"><b>08 AI 剧情导览 Agent</b><span>将景点介绍、地方故事与互动问答结合，按年龄、兴趣和游览位置切换讲解内容。</span></div>
+</div></div></div></section>
+<section><div class="wrap"><div class="section-kicker">03 / PRODUCT FLOW</div><h2 class="section-title">重点场景如何工作</h2><p class="lead">以“AI 文旅宣传视频自动生产 Agent”为例，形成从需求到成片的可控生产流程。AI 负责提效，运营人员保留审核与发布决策权。</p>
+<div class="process"><div class="step"><small>STEP 01</small><b>需求输入</b><p>活动主题、传播平台、时长、受众、核心卖点。</p></div><div class="step"><small>STEP 02</small><b>创意与脚本</b><p>生成创意方向、文案、分镜脚本和镜头清单。</p></div><div class="step"><small>STEP 03</small><b>素材与生成</b><p>检索景区素材，调用图像/视频模型补充生成镜头。</p></div><div class="step"><small>STEP 04</small><b>剪辑与审核</b><p>自动配音、字幕、音乐、合成，人工审核后导出。</p></div></div>
+<div class="arch"><div class="arch-row"><div class="arch-box"><b>运营人员 / 产品经理</b><span>主题、要求、审核</span></div></div><div class="arrow">↓</div><div class="arch-row"><div class="arch-box"><b>内容生产 Agent</b><span>任务拆解与流程编排</span></div></div><div class="arrow">↓</div><div class="arch-row"><div class="arch-box"><b>脚本与分镜</b><span>LLM / Prompt 模板</span></div><div class="arch-box"><b>素材检索</b><span>景区素材库 / RAG</span></div><div class="arch-box"><b>模型调用</b><span>图像 / 视频 / TTS</span></div></div><div class="arrow">↓</div><div class="arch-row"><div class="arch-box"><b>自动化后期</b><span>FFmpeg / 字幕 / 配音</span></div></div><div class="arrow">↓</div><div class="arch-row"><div class="arch-box"><b>审核、导出与发布</b><span>人工把关 / 效果数据回流</span></div></div></div></div></section>
+<section id="architecture" style="background:#edf3ed"><div class="wrap"><div class="section-kicker">04 / TECHNICAL ARCHITECTURE</div><h2 class="section-title">统一底座，按场景组合能力</h2><p class="lead">建议采用“智能体编排层 + 内容与知识数据层 + 多模型能力层 + 业务应用层”的分层架构。初期优先 API 接入与轻量服务，避免自建大规模模型基础设施。</p>
+<div class="cards">
+<div class="card"><div class="num">LAYER 01</div><h3>业务应用层</h3><p>内容生产工作台、游客影像 H5/小程序、AI 旅游管家入口、运营管理后台。</p><div class="tagrow"><span class="tag">Web / H5</span><span class="tag">小程序</span><span class="tag">运营后台</span></div></div>
+<div class="card"><div class="num">LAYER 02</div><h3>Agent 编排层</h3><p>意图识别、任务规划、工具调用、状态管理、人工审核节点与异常重试。</p><div class="tagrow"><span class="tag">LangGraph</span><span class="tag">Tool Calling</span><span class="tag">FastAPI</span></div></div>
+<div class="card"><div class="num">LAYER 03</div><h3>模型能力层</h3><p>按任务选择图像、视频、语言、语音模型，建立模型适配器与统一调用接口。</p><div class="tagrow"><span class="tag">Image / Video</span><span class="tag">LLM</span><span class="tag">TTS / ASR</span></div></div>
+<div class="card"><div class="num">LAYER 04</div><h3>数据与知识层</h3><p>景区知识库、素材元数据、IP 资产、游览点位、服务信息与用户授权内容。</p><div class="tagrow"><span class="tag">PostgreSQL</span><span class="tag">向量检索</span><span class="tag">对象存储</span></div></div>
+<div class="card"><div class="num">LAYER 05</div><h3>任务与媒体处理</h3><p>异步生成任务、进度查询、视频转码、字幕合成、文件分发与缓存。</p><div class="tagrow"><span class="tag">Redis</span><span class="tag">Celery</span><span class="tag">FFmpeg</span></div></div>
+<div class="card"><div class="num">GOVERNANCE</div><h3>安全与运营治理</h3><p>内容审核、版权管理、个人信息授权、日志监控、成本统计与效果评估。</p><div class="tagrow"><span class="tag">内容审核</span><span class="tag">权限控制</span><span class="tag">成本监控</span></div></div>
+</div></div></section>
+<section id="roadmap"><div class="wrap"><div class="section-kicker">05 / IMPLEMENTATION ROADMAP</div><h2 class="section-title">90 天 MVP，先验证再扩展</h2><p class="lead">建议首期只做三个可演示、可验证的产品闭环：宣传视频生产 Agent、AI 旅游管家、AI IP 合影海报。无人机旅拍等依赖现场设备、流程和授权的场景放入第二阶段。</p>
+<div class="timeline">
+<div class="milestone"><h3>第 1–2 周｜需求梳理与素材准备</h3><p>明确首期场景与验收指标；盘点景区知识、宣传素材、IP 形象、版权与授权边界；确定模型供应商和预算。</p></div>
+<div class="milestone"><h3>第 3–5 周｜核心能力搭建</h3><p>搭建 Agent 编排服务、知识库与素材管理；完成视频脚本/分镜生成、模型调用、基础合成链路。</p></div>
+<div class="milestone"><h3>第 6–8 周｜三个 MVP 开发</h3><p>上线宣传视频工作台原型、旅游管家问答与行程规划、IP 合影海报生成；接入人工审核和任务状态展示。</p></div>
+<div class="milestone"><h3>第 9–10 周｜小范围试点</h3><p>邀请运营人员与内部体验用户试用，记录生成成功率、耗时、单次成本、内容可用率和问答准确率。</p></div>
+<div class="milestone"><h3>第 11–13 周｜优化与扩展决策</h3><p>根据试点数据优化提示词、模型路由与知识质量；评估无人机旅拍、剧情导览等场景的投入产出。</p></div>
+</div></div></section>
+<section id="value" style="background:#f1eee5"><div class="wrap"><div class="section-kicker">06 / BUSINESS VALUE</div><h2 class="section-title">用可量化指标验证价值</h2><div class="value-grid">
+<div class="value"><h3>内容生产效率</h3><p>衡量单条视频从需求到初稿的耗时、人工编辑时长、素材复用率与月度内容产量。</p></div>
+<div class="value"><h3>游客体验与传播</h3><p>衡量影像生成完成率、游客领取/分享率、活动参与率与游客满意度。</p></div>
+<div class="value"><h3>服务效率</h3><p>衡量旅游管家问题解决率、答案引用准确率、人工客服转接率与用户评价。</p></div>
+<div class="value"><h3>成本与可持续性</h3><p>衡量单次生成成本、模型调用成本、系统稳定性、内容审核成本与复用能力。</p></div>
+</div><p class="lead" style="margin-top:28px"><b>落地原则：</b>不把 AI 生成结果直接视为最终内容；涉及景区事实、价格、开放时间与安全提示的信息必须来自可维护的权威数据源。游客照片与影像需明确授权、限定用途并提供必要的数据保护机制。</p></div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><b>天目湖 AI 文旅融合应用实施方案</b><br>AI 图像 · AI 视频 · Agent 智能服务</div><div>方案定位：概念方案 / MVP 实施建议<br>具体排期、预算与接口以现场调研和资源确认为准</div></div></footer>
+</body></html>
